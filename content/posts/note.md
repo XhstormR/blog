@@ -223,6 +223,7 @@ curl -x socks5h://127.0.0.1:1080 www.baidu.com
 
 curl -Oku XhstormR:123456 "sftp://127.0.0.1/d/download/123.txt"
 
+https://github.com/cloudflare/cloudflare-docs/blob/production/src/content/docs/r2/api/s3/api.mdx
 curl -u "KEY:SECRET" --aws-sigv4 "aws:amz:us-west-004:s3" "https://<MY_BUCKET_NAME>.s3.us-west-004.backblazeb2.com/123.txt"
 curl -u "KEY:SECRET" --aws-sigv4 "aws:amz:auto:s3" "https://<ACCOUNT_ID>.r2.cloudflarestorage.com/<MY_BUCKET_NAME>/123.txt"
 
@@ -299,6 +300,25 @@ yamdi -i src.flv -o dst.flv
 XML to ASS：（弹幕转字幕）
 https://tiansh.github.io/us-danmaku/bilibili/
 https://danmu2ass.codeplex.com/releases
+```
+
+```shell
+yt-dlp -F 'https://www.youtube.com/watch?v=WS0mzDY3dZM' --cookies cookies.txt
+----
+bun x @playwright/cli attach --extension=chrome
+bun x @playwright/cli -s=chrome goto https://www.youtube.com/robots.txt
+bun x @playwright/cli -s=chrome cookie-list --domain=.youtube.com
+bun x @playwright/cli -s=chrome state-save state.json
+
+jq -r '
+    def tf: if . then "TRUE" else "FALSE" end;
+    "# Netscape HTTP Cookie File",
+    (.cookies[]
+    | select(.domain | endswith(".youtube.com") or . == "youtube.com")
+    | [.domain, (.domain | startswith(".") | tf), .path, (.secure | tf),
+        (if .expires > 0 then .expires else 2145916800 end | floor), .name, .value]
+    | @tsv)
+' state.json > cookies.txt
 ```
 
 ## Chrome CSS
@@ -761,7 +781,7 @@ reg add HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\TimeBrokerSvc /v St
 
 输入语言热键
 ----
-切换输入语言：Ctrl+Shift or Win + 空格
+切换输入语言：`Ctrl+Shift` or `Win + Space`
 
 微软拼音输入法
 ----
@@ -1252,4 +1272,17 @@ adb reverse --remove-all
 ---
 adb shell settings put global http_proxy 127.0.0.1:9527
 adb shell settings delete global http_proxy
+```
+
+## PaddleOCR
+
+https://github.com/PaddlePaddle/PaddleOCR
+
+```bash
+sudo dnf install mesa-libGL
+uv tool install paddleocr --with paddlepaddle --python 3.13
+
+uv python list --only-installed
+uv pip list
+uv tool list
 ```

@@ -94,7 +94,7 @@ sudo loginctl enable-linger test
 su - test
 
 echo export XDG_RUNTIME_DIR=/run/user/$(id -u) >> ~/.bashrc
-echo export DOCKER_HOST=unix://$XDG_RUNTIME_DIR/docker.sock >> ~/.bashrc
+echo export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock >> ~/.bashrc
 source ~/.bashrc
 
 systemctl --user start podman.socket
@@ -108,7 +108,8 @@ systemctl --user status podman.socket
 
 - https://docs.gitlab.com/omnibus/docker/
 - https://doc.traefik.io/traefik/routing/providers/docker/
-- https://portainer.readthedocs.io/en/stable/configuration.html
+- https://github.com/portainer/portainer
+    - https://github.com/getarcaneapp/arcane
 
 ```bash
 docker-compose pull
