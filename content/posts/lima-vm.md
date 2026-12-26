@@ -158,19 +158,6 @@ fi
 smolvm machine run --net --image sina.dev/library/fedora:latest -it --oci-cache -- bash
 ```
 
-## BoxLite
-
-- https://github.com/boxlite-ai/boxlite/releases/latest
-- https://docs.boxlite.ai/reference/cli
-
-```bash
-boxlite info
-boxlite images
-boxlite ps -a
-
-boxlite run --rm sina.dev/library/fedora:latest -- echo "hello from boxlite"
-```
-
 ## kern
 
 只支持 Linux 宿主机，可以运行在 Lima VM 中。
